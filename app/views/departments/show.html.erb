@@ -1,0 +1,51 @@
+<div class="container col-md-10 offset-md-1 my-4">
+  <h2><%= @department.name %></h2>
+
+  <br />
+  <table class="table table-bordered table-dark">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ID</td>
+        <td><%= @department.id %></td>
+      </tr>
+      <tr>
+        <td>Name</td>
+        <td><%= @department.name %></td>
+      </tr>
+      <tr>
+        <td>Code</td>
+        <td><%= @department.code %></td>
+      </tr>
+      <tr>
+        <td>Location</td>
+        <td><%= @department.location %></td>
+      </tr>
+      <tr>
+        <td>Date created</td>
+        <td><%= @department.created_at.strftime('%B %d, %Y at %l:%M %p') %></td>
+      </tr>
+      <tr>
+        <td>Date last updated</td>
+        <td><%= @department.updated_at.strftime('%B %d, %Y at %l:%M %p') %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+  <div class="d-flex justify-content-between">
+    <%= link_to 'Edit', edit_department_path(@department), 
+        class: "btn btn-primary mb-3 rounded-0" %>
+    
+    <%= link_to 'Delete', department_path(@department), 
+      method: :delete, 
+      data: { confirm: "Delete #{@department.name}?" }, 
+      class: "btn btn-danger mb-3 rounded-0"
+    %>
+  </div>
+</div>

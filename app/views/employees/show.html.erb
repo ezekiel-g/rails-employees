@@ -1,0 +1,79 @@
+<div class="container col-md-10 offset-md-1 my-4">
+  <h2><%= @employee.last_name %>, <%= @employee.first_name %></h2>
+
+  <br />
+  <table class="table table-bordered table-dark">
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ID</td>
+        <td><%= @employee.id %></td>
+      </tr>
+      <tr>
+        <td>First name</td>
+        <td><%= @employee.first_name %></td>
+      </tr>
+      <tr>
+        <td>Last name</td>
+        <td><%= @employee.last_name %></td>
+      </tr>
+      <tr>
+        <td>Job title</td>
+        <td><%= @employee.title %></td>
+      </tr>
+      <tr>
+        <td>Department</td>
+        <td>
+            <%= @employee.department ? @employee.department.name : 'None' %>
+        </td>
+      </tr>
+      <tr>
+        <td>Email address</td>
+        <td><%= @employee.email %></td>
+      </tr>
+      <tr>
+        <td>Country code</td>
+        <td><%= @employee.country_code %></td>
+      </tr>
+      <tr>
+        <td>Phone number</td>
+        <td><%= @employee.phone_number %></td>
+      </tr>
+      <tr>
+        <td>Active status</td>
+        <td><%= @employee.is_active ? 'Active' : 'Inactive' %></td>
+      </tr>
+      <tr>
+        <td>Hire date</td>
+        <td><%= @employee.hire_date.strftime('%B %d, %Y') %></td>
+      </tr>
+      <tr>
+        <td>Date added to database</td>
+        <td><%= @employee.created_at.strftime('%B %d, %Y at %l:%M %p') %></td>
+      </tr>
+      <tr>
+        <td>Date last updated</td>
+        <td><%= @employee.updated_at.strftime('%B %d, %Y at %l:%M %p') %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+  <div class="d-flex justify-content-between">
+    <%= link_to 'Edit', edit_employee_path(@employee), 
+        class: "btn btn-primary mb-3 rounded-0" %>
+    
+    <%= link_to 'Delete', employee_path(@employee), 
+      method: :delete, 
+      data: {
+        confirm: "Delete #{@employee.last_name}, #{@employee.first_name}?"
+      }, 
+      class: "btn btn-danger mb-3 rounded-0"
+    %>
+  </div>
+</div>

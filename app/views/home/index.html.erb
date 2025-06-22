@@ -1,0 +1,36 @@
+<div class="container my-4">
+  <% if @departments.any? %>
+    <div class="row">
+      <% @departments.each do |department| %>
+        <div class="col-12 col-sm-6 col-lg-4 mb-3">
+          <div class="card border border-light rounded-0">
+            <div class="card-body">
+              <h2 class="card-title">
+                <%= link_to department.name, department_path(department) %>
+              </h2>
+
+              <% if department.employees.any? %>
+                <div class="employees">
+                  <% department.employees.each do |employee| %>
+                    <div class="employee">
+                      <%= link_to "<strong>#{employee.last_name},
+                        #{employee.first_name}</strong> 
+                        - #{employee.title}".html_safe, 
+                        employee_path(employee), 
+                        class: "text-reset text-decoration-none"
+                      %>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                No employees in this department
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    No departments found.
+  <% end %>
+</div>

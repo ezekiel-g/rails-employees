@@ -1,0 +1,48 @@
+<div class="container col-md-10 offset-md-1 my-4">
+  <% if flash[:success] %>
+    <div class="alert alert-success rounded-0 p-2"><%= flash[:success] %></div>
+  <% end %>
+
+  <% if flash[:error] %>
+    <div class="alert alert-danger rounded-0 p-2"><%= flash[:error] %></div>
+  <% end %>
+
+  <h2>Edit <%= @department.name %></h2>
+
+  <br />
+  <%=
+    form_with(
+      model: @department,
+      local: true,
+      data: { turbo: false }
+    ) do |form|
+  %>
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label", for: "name" %>
+      <%= form.text_field :name, class: "form-control rounded-0", id: "name" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :code, class: "form-label", for: "code" %>
+      <%= form.text_field :code, class: "form-control rounded-0", id: "code" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :location, class: "form-label", for: "location" %>
+      <%= form.select :location, ['New York', 'San Francisco', 'London'], 
+                      {
+                        prompt: "Select location...",
+                        selected: @department.location
+                      }, 
+                      class: "form-control rounded-0", 
+                      id: "location" 
+      %>
+    </div>
+
+    <br />
+    <%= form.submit "Submit", class: "btn btn-primary mb-3 me-2 rounded-0" %>
+    <%= link_to 'Cancel', @department,
+      class: 'btn btn-secondary mb-3 rounded-0'
+    %>
+  <% end %>
+</div>
